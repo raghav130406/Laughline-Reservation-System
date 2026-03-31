@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LaughLine – Payment</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* === Global Theme === */
+    body {
+      background: radial-gradient(circle at top, #1a0033, #0b0014);
+      color: #f3f3f3;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding-top: 80px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.6s ease, color 0.6s ease;
+    }
+
+```
+/* === Navbar === */
+.navbar {
+  background: rgba(30, 0, 60, 0.9) !important;
+  border-bottom: 2px solid #ff7300;
+  box-shadow: 0 0 15px rgba(255, 115, 0, 0.3);
+}
+
+.navbar a {
+  color: #ff9e4a !important;
+  font-weight: 500;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.navbar a:hover {
+  color: #fff !important;
+  text-shadow: 0 0 10px #ff9e4a;
+}
+
+.navbar-brand {
+  color: #ffffff !important;
+  text-shadow: 0 0 15px #9a4dff;
+  font-weight: 700;
+}
+
+/* === Card === */
+.card {
+  background: linear-gradient(145deg, #21004b, #1a002f);
+  border: 2px solid #9a4dff;
+  border-radius: 20px;
+  color: #fff;
+  box-shadow: 0 0 25px rgba(154, 77, 255, 0.3);
+  padding: 40px;
+  max-width: 500px;
+  margin: 6% auto;
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* === Headings === */
+h2 {
+  font-weight: 700;
+  color: #c77dff;
+  text-shadow: 0 0 15px #9a4dff, 0 0 30px #ff9e4a;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 18px;
+  color: #e2e2e2;
+  margin-bottom: 20px;
+}
+
+/* === Payment Options === */
+.payment-option {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin: 10px 0;
+  border: 1px solid rgba(154, 77, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.payment-option:hover {
+  background: rgba(255, 158, 74, 0.1);
+  box-shadow: 0 0 10px rgba(255, 115, 0, 0.4);
+}
+
+input[type="radio"] {
+  accent-color: #ff9e4a;
+  margin-right: 10px;
+}
+
+/* === Button === */
+.btn-pay {
+  background: linear-gradient(135deg, #ff9e4a, #ff7300);
+  color: #111;
+  font-weight: bold;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+  margin-top: 20px;
+}
+
+.btn-pay:hover {
+  background: linear-gradient(135deg, #ff7300, #ff9e4a);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 115, 0, 0.7);
+  transform: scale(1.05);
+}
+
+/* === Processing Text === */
+#processing {
+  display: none;
+  font-size: 20px;
+  margin-top: 20px;
+  color: #ff9e4a;
+  font-weight: bold;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* === Footer === */
+footer {
+  color: #aaa;
+  text-align: center;
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  font-size: 14px;
+}
+
+/* === Glow Effect === */
+.glow {
+  animation: glowEffect 2s infinite alternate;
+}
+
+@keyframes glowEffect {
+  from { text-shadow: 0 0 10px #9a4dff, 0 0 20px #ff9e4a; }
+  to { text-shadow: 0 0 25px #9a4dff, 0 0 40px #ff9e4a; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+
+  <nav class="navbar navbar-expand-lg fixed-top px-3">
+    <a class="navbar-brand fw-bold" href="/">LaughLine</a>
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link text-light" href="/">Shows</a>
+      <a class="nav-link text-light" href="/comedians">Comedians</a>
+      <a class="nav-link text-light" href="/myreservations">My Reservations</a>
+
+```
+  {% if session.get('user') %}
+    <span class="nav-link text-warning">Welcome, {{ session['user']['name'] }}</span>
+    <a class="nav-link text-light" href="/logout">Logout</a>
+  {% else %}
+    <a class="nav-link text-light" href="/login">Login</a>
+  {% endif %}
+</div>
+```
+
+  </nav>
+
+  <!-- Payment Card -->
+
+  <div class="card mt-5">
+    <h2 class="glow mb-3">Payment for {{ show_name }}</h2>
+    <p>Total Amount: <strong style="color:#ff9e4a;">₹{{ amount }}</strong></p>
+
+```
+<form id="paymentForm">
+  <div class="payment-option">
+    <input type="radio" id="upi" name="payment" value="UPI" required>
+    <label for="upi">UPI (Google Pay, PhonePe, Paytm)</label>
+  </div>
+  <div class="payment-option">
+    <input type="radio" id="card" name="payment" value="Card">
+    <label for="card">Credit / Debit Card</label>
+  </div>
+  <div class="payment-option">
+    <input type="radio" id="netbanking" name="payment" value="NetBanking">
+    <label for="netbanking">Net Banking</label>
+  </div>
+
+  <button type="submit" class="btn-pay">Pay Now</button>
+</form>
+
+<div id="processing" class="glow">Processing Payment...</div>
+```
+
+  </div>
+
+  <footer>© 2025 LaughLine | Laugh. Enjoy. Repeat.</footer>
+
+  <script>
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('paymentForm').style.display = 'none';
+      document.getElementById('processing').style.display = 'block';
+      setTimeout(() => {
+        window.location.href = "/success";
+      }, 2500);
+    });
+  </script>
+
+</body>
+</html>

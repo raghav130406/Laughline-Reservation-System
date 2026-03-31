@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LaughLine – Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* === Global Theme === */
+    body {
+      background: radial-gradient(circle at top, #1a0033, #0b0014);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      transition: background 0.6s ease, color 0.6s ease;
+    }
+
+```
+/* === Login Card === */
+.login-card {
+  background: linear-gradient(145deg, #21004b, #1a002f);
+  border: 2px solid #9a4dff;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(154, 77, 255, 0.3), 0 0 30px rgba(255, 115, 0, 0.2);
+  padding: 45px;
+  width: 400px;
+  text-align: center;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px rgba(255, 115, 0, 0.4), 0 0 30px rgba(154, 77, 255, 0.5);
+}
+
+/* === Heading === */
+h2 {
+  color: #c77dff;
+  text-shadow: 0 0 15px #9a4dff, 0 0 25px #ff9e4a;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+/* === Form Controls === */
+.form-control {
+  background: #140026;
+  border: 2px solid #9a4dff;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.form-control::placeholder {
+  color: #ccc;
+}
+
+.form-control:focus {
+  border-color: #ff9e4a;
+  box-shadow: 0 0 10px #ff9e4a;
+  background: #1d0038;
+  color: #fff;
+}
+
+/* === Button === */
+.btn-login {
+  background: linear-gradient(135deg, #ff9e4a, #ff7300);
+  color: #111;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  transition: 0.3s;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #ff7300, #ff9e4a);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 115, 0, 0.7);
+  transform: scale(1.05);
+}
+
+/* === Glow Animation === */
+.glow {
+  animation: glowEffect 2s infinite alternate;
+}
+
+@keyframes glowEffect {
+  from { text-shadow: 0 0 15px #9a4dff, 0 0 25px #ff9e4a; }
+  to { text-shadow: 0 0 25px #9a4dff, 0 0 40px #ff9e4a; }
+}
+
+/* === Responsive === */
+@media (max-width: 500px) {
+  .login-card {
+    width: 90%;
+    padding: 30px;
+  }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <h2 class="glow">LaughLine Login</h2>
+    <form method="POST">
+      <div class="mb-3">
+        <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+      </div>
+      <div class="mb-3">
+        <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+      </div>
+      <div class="mb-3">
+        <input type="tel" name="phone" class="form-control" placeholder="Phone Number" pattern="[0-9]{10}" required>
+      </div>
+      <button type="submit" class="btn-login w-100">Login</button>
+    </form>
+  </div>
+
+</body>
+</html>

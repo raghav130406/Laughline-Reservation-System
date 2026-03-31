@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LaughLine – Home</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* === Global Theme === */
+        body {
+            background: radial-gradient(circle at top, #1a0033, #0b0014);
+            font-family: 'Poppins', sans-serif;
+            color: #f3f3f3;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.6s ease, color 0.6s ease;
+        }
+
+        /* === Navbar === */
+        .navbar {
+            background: rgba(30, 0, 60, 0.9) !important;
+            border-bottom: 2px solid #ff7300;
+            box-shadow: 0 0 15px rgba(255, 115, 0, 0.3);
+        }
+
+        .navbar a {
+            color: #ff9e4a !important;
+            font-weight: 500;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #fff !important;
+            text-shadow: 0 0 10px #ff9e4a;
+        }
+
+        .navbar-brand {
+            color: #ffffff !important;
+            text-shadow: 0 0 15px #9a4dff;
+            font-weight: 700;
+        }
+
+        /* === Heading === */
+        h1 {
+            font-weight: 700;
+            color: #c77dff;
+            text-shadow: 0 0 15px #9a4dff, 0 0 30px #ff9e4a;
+        }
+
+        /* === Card Design === */
+        .card {
+            background: linear-gradient(145deg, #21004b, #1a002f);
+            border: 2px solid #9a4dff;
+            border-radius: 15px;
+            color: #fff;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            box-shadow: 0 0 20px rgba(154, 77, 255, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 35px rgba(255, 115, 0, 0.6);
+            border-color: #ff9e4a;
+        }
+
+        .poster {
+            height: 220px;
+            background: radial-gradient(circle at center, #3a007a, #1a002f);
+            border-top-left-radius: 13px;
+            border-top-right-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid #9a4dff;
+        }
+
+        /* === Button === */
+        .btn-primary {
+            background: linear-gradient(90deg, #9a4dff, #ff7300);
+            color: #fff;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #ff7300, #9a4dff);
+            box-shadow: 0 0 20px rgba(255, 115, 0, 0.8);
+        }
+
+        /* === Footer === */
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #aaa;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+        }
+
+        /* === Glow Animation === */
+        .glow {
+            animation: glowEffect 2s infinite alternate;
+        }
+
+        @keyframes glowEffect {
+            from { text-shadow: 0 0 10px #9a4dff, 0 0 20px #ff9e4a; }
+            to { text-shadow: 0 0 25px #9a4dff, 0 0 40px #ff9e4a; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg px-3">
+        <a class="navbar-brand fw-bold" href="/">LaughLine</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-light active" href="/">Shows</a>
+            <a class="nav-link text-light" href="/comedians">Comedians</a>
+            <a class="nav-link text-light" href="/myreservations">My Reservations</a>
+
+            {% if session.get('user') %}
+                <span class="nav-link text-warning">Welcome, {{ session['user']['name'] }}</span>
+                <a class="nav-link text-light" href="/logout">Logout</a>
+            {% else %}
+                <a class="nav-link text-light" href="/login">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <div class="container mt-5">
+        <h1 class="text-center glow mb-4">Available Comedy Shows</h1>
+        <div class="row">
+            {% for show in shows %}
+                {% set colors = ['#ff9e4a', '#9a4dff', '#c77dff', '#ff7300', '#6f2dbd', '#ff6f3c'] %}
+                {% set color = colors[loop.index0 % colors|length] %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="poster" style="box-shadow: inset 0 0 25px {{ color }};">
+                            <svg width="120" height="120" viewBox="0 0 100 100">
+                                <rect width="100" height="100" rx="10" fill="{{ color }}" />
+                                <rect x="45" y="35" width="10" height="30" fill="black" rx="3"/>
+                                <circle cx="50" cy="30" r="10" fill="black"/>
+                                <rect x="48" y="65" width="4" height="20" fill="#222"/>
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title text-warning">{{ show[1] }}</h5>
+                            <p class="card-text">An unforgettable night of laughter awaits you.</p>
+                            <a href="/book/{{ show[0] }}" class="btn btn-primary">Book Tickets</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        © 2025 LaughLine | Laugh. Enjoy. Repeat.
+    </div>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LaughLine – My Reservations</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* === Global Theme === */
+    body {
+      background: radial-gradient(circle at top, #1a0033, #0b0014);
+      color: #f3f3f3;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      padding-top: 80px;
+      transition: background 0.6s ease, color 0.6s ease;
+    }
+
+```
+/* === Navbar === */
+.navbar {
+  background: rgba(30, 0, 60, 0.9) !important;
+  border-bottom: 2px solid #ff7300;
+  box-shadow: 0 0 15px rgba(255, 115, 0, 0.3);
+}
+
+.navbar a {
+  color: #ff9e4a !important;
+  font-weight: 500;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.navbar a:hover {
+  color: #fff !important;
+  text-shadow: 0 0 10px #ff9e4a;
+}
+
+.navbar-brand {
+  color: #ffffff !important;
+  text-shadow: 0 0 15px #9a4dff;
+  font-weight: 700;
+}
+
+/* === Heading === */
+h1 {
+  color: #c77dff;
+  text-align: center;
+  margin: 40px 0 30px;
+  font-weight: 700;
+  text-shadow: 0 0 15px #9a4dff, 0 0 30px #ff9e4a;
+}
+
+/* === Cards === */
+.card {
+  background: linear-gradient(145deg, #21004b, #1a002f);
+  border: 2px solid #9a4dff;
+  border-radius: 15px;
+  color: #fff;
+  box-shadow: 0 0 25px rgba(154, 77, 255, 0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 35px rgba(255, 115, 0, 0.4);
+}
+
+.card-header {
+  border-bottom: 1px solid #ff9e4a;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* === Badges === */
+.badge-completed {
+  background: linear-gradient(135deg, #4caf50, #34d058);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: 0 0 8px rgba(76, 175, 80, 0.6);
+}
+
+.badge-pending {
+  background: linear-gradient(135deg, #ff9e4a, #ff7300);
+  color: #111;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: 0 0 8px rgba(255, 115, 0, 0.6);
+}
+
+.badge-failed {
+  background: linear-gradient(135deg, #ff4a4a, #c4001d);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: 0 0 8px rgba(255, 74, 74, 0.6);
+}
+
+/* === Buttons === */
+.btn-back {
+  background: linear-gradient(135deg, #ff9e4a, #ff7300);
+  color: #111;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  transition: 0.3s;
+  padding: 10px 20px;
+}
+
+.btn-back:hover {
+  background: linear-gradient(135deg, #ff7300, #ff9e4a);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 115, 0, 0.7);
+  transform: scale(1.05);
+}
+
+/* === Flash Messages === */
+.alert {
+  background: linear-gradient(135deg, #21004b, #1a002f);
+  border: 2px solid #9a4dff;
+  color: #ff9e4a;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 115, 0, 0.3);
+  font-weight: 600;
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+  margin-top: 50px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+}
+
+/* === Glow Animation === */
+.glow {
+  animation: glowEffect 2s infinite alternate;
+}
+
+@keyframes glowEffect {
+  from { text-shadow: 0 0 10px #9a4dff, 0 0 20px #ff9e4a; }
+  to { text-shadow: 0 0 25px #9a4dff, 0 0 40px #ff9e4a; }
+}
+```
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav class="navbar navbar-expand-lg fixed-top px-3">
+    <a class="navbar-brand fw-bold" href="/">LaughLine</a>
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link text-light" href="/">Shows</a>
+      <a class="nav-link text-light" href="/comedians">Comedians</a>
+      <a class="nav-link text-light active" href="/myreservations">My Reservations</a>
+
+```
+  {% if session.get('user') %}
+    <span class="nav-link text-warning">Welcome, {{ session['user']['name'] }}</span>
+    <a class="nav-link text-light" href="/logout">Logout</a>
+  {% else %}
+    <a class="nav-link text-light" href="/login">Login</a>
+  {% endif %}
+</div>
+```
+
+  </nav>
+
+  <div class="container mt-5 mb-5">
+    <h1 class="glow">My Reservations</h1>
+
+```
+<!-- Flash message -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="container mb-4">
+      {% for category, message in messages %}
+        <div class="alert text-center">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% if reservations %}
+  {% for res in reservations %}
+    <div class="card p-3 mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="text-warning mb-0">{{ res[0] }}</h4>
+        {% if res[6]|lower == 'completed' %}
+          <span class="badge badge-completed">Completed</span>
+        {% elif res[6]|lower == 'pending' %}
+          <span class="badge badge-pending">Pending</span>
+        {% else %}
+          <span class="badge badge-failed">Failed</span>
+        {% endif %}
+      </div>
+
+      <div class="card-body">
+        <p><strong>Date:</strong> {{ res[1] }}</p>
+        <p><strong>Time:</strong> {{ res[2] }} – {{ res[3] }}</p>
+        <p><strong>Seats:</strong> {{ res[4] }}</p>
+        <p><strong>Amount Paid:</strong> ₹{{ res[5] }}</p>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="text-center mt-5">
+    <h4 style="color:#c77dff;">No reservations found yet</h4>
+    <a href="/" class="btn btn-back mt-3">Browse Shows</a>
+  </div>
+{% endif %}
+```
+
+  </div>
+
+  <footer>© 2025 LaughLine | Laugh. Enjoy. Repeat.</footer>
+</body>
+</html>
